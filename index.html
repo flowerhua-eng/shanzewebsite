@@ -317,6 +317,17 @@
     *, *::before, *::after{ transition:none !important; }
   }
 </style>
+<link rel="alternate" hreflang="en" href="https://www.shanzepartners.com/index.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.shanzepartners.com/zh/index.html">
+<link rel="alternate" hreflang="x-default" href="https://www.shanzepartners.com/index.html">
+
+<style id="lang-switch-css">
+  .top-bar .lang-btn{ margin-left:auto; display:inline-flex; align-items:center; font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); text-decoration:none; border:1.5px solid rgba(26,22,22,.55); padding:7px 14px; transition:background .2s ease, border-color .2s ease, color .2s ease; }
+  .top-bar .lang-btn:hover, .top-bar .lang-btn:focus-visible{ background:var(--seal-red); border-color:var(--seal-red); color:#fff; }
+  .side-foot .lang-link{ font-weight:700; }
+  .side-nav .lang-nav{ display:none; }
+  @media (max-width:920px){ .side-nav .lang-nav{ display:inline-block; font-weight:700; border:1.5px solid currentColor; padding:4px 10px; } }
+</style>
 </head>
 <body>
 
@@ -333,6 +344,7 @@
       <a href="practice-areas.html">Practice Areas</a>
       <a href="insights.html">Case Results &amp; Insights</a>
       <a href="contact.html">Contact</a>
+      <a class="lang-nav" href="zh/index.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
     </nav>
 
     <div class="side-foot">
@@ -340,7 +352,7 @@
       <span class="rule"></span>
       <a href="#">Bellevue</a>
       <span class="rule"></span>
-      <a href="#">中文</a>
+      <a class="lang-link" href="zh/index.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
     </div>
   </aside>
 
@@ -349,7 +361,7 @@
 
     <!-- Background 1 — city towers photo (shown on hover of the first article: Anker IPO) -->
     <div class="bg-layer active photo-layer" id="bg-0" aria-hidden="true"
-         style="background-image:url('images/home-ipo-bg.jpg'); background-size:cover; background-position:center 42%;">
+         style="background-image:url('images/home-ipo-bg.jpg?v=2'); background-size:cover; background-position:center 42%;">
     </div>
 
     <!-- Background 2 — ice/glacier photo (shown on hover of the second article) -->
@@ -394,6 +406,7 @@
           { title: "Xinyuan (Echo) Zhang", url: "attorney-echo-zhang.html", cat: "Attorney", tags: "echo zhang associate civil litigation bankruptcy" },
           { title: "Zhuofan (Flower) Hua", url: "attorney-flower-hua.html", cat: "Attorney", tags: "flower hua management analyst" },
           { title: "Zhenyuan (Lizzy) Li", url: "attorney-lizzy-li.html", cat: "Attorney", tags: "lizzy li attorney" },
+          { title: "Vanessa Yang", url: "attorney-vanessa-yang.html", cat: "Attorney", tags: "vanessa yang attorney immigration landlord tenant unlawful detainer" },
           { title: "Siyuan (Clara) Chen", url: "attorney-clara-chen.html", cat: "Attorney", tags: "clara chen attorney" },
           { title: "Practice Areas", url: "practice-areas.html", cat: "Page", tags: "practice areas overview services" },
           { title: "Corporate & Transactional", url: "practice-corporate-transactional.html", cat: "Practice Area", tags: "corporate transactional business formation contracts" },
@@ -499,5 +512,6 @@
   });
 </script>
 
+<script src="subscribe.js" defer></script>
 </body>
 </html>
