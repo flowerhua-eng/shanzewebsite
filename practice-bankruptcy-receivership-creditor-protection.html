@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="lang-memory">
+(function(){
+  try{
+    var p=location.pathname, isZh=/^\/zh(\/|$)/.test(p), K='shanze-lang';
+    function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+    function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest&&e.target.closest('.lang-btn,.lang-link,.lang-nav');
+      if(a) set(isZh?'en':'zh');
+    },true);
+    if(location.protocol==='file:') return;
+    var pref=get();
+    if(isZh){
+      if(!pref) set('zh');
+      else if(pref==='en') return;
+      return;
+    }
+    if(pref==='zh'){
+      var q=p; if(/\/$/.test(q)) q+='index.html'; else if(!/\.[a-z0-9]+$/i.test(q)) q+='.html';
+      location.replace('/zh'+q+location.search+location.hash);
+    }
+  }catch(e){}
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bankruptcy, Receivership &amp; Creditor Protection — Shanze Partners PLLC</title>
@@ -308,6 +333,12 @@
   .side-foot .lang-link{ font-weight:700; }
   .side-nav .lang-nav{ display:none; }
   @media (max-width:920px){ .side-nav .lang-nav{ display:inline-block; font-weight:700; border:1.5px solid currentColor; padding:4px 10px; } }
+
+  .side-foot{ flex-direction:column; align-items:flex-start; gap:12px; }
+  .side-foot .rule{ display:none; }
+  body{ position:relative; }
+  .lang-top{ position:absolute; top:22px; right:clamp(16px,3vw,40px); z-index:60; display:inline-flex; align-items:center; font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); text-decoration:none; background:rgba(255,255,255,.92); border:1.5px solid rgba(26,22,22,.55); padding:8px 15px; transition:background .2s ease, border-color .2s ease, color .2s ease; }
+  .lang-top:hover, .lang-top:focus-visible{ background:var(--seal-red); border-color:var(--seal-red); color:#fff; }
 </style>
 </head>
 <body>
@@ -324,7 +355,8 @@
       <a class="lang-nav" href="zh/practice-bankruptcy-receivership-creditor-protection.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
     </nav>
     <div class="side-foot">
-      <a href="#">Seattle</a>
+      <a href="office-seattle.html">Seattle Office</a>
+      <a href="office-bellevue.html">Bellevue Office</a>
       <span class="rule"></span>
       <a class="lang-link" href="zh/practice-bankruptcy-receivership-creditor-protection.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
     </div>

@@ -6,7 +6,7 @@
   var ACCESS_KEY = 'fa662c1e-9307-4de8-a17e-70a370f8a824';
   var ZH = /^zh/i.test(document.documentElement.lang || '');
   var T = ZH ? {
-    kicker: 'Shanze Partners PLLC',
+    kicker: '善泽律师事务所',
     title: '随时了解最新动态',
     text: '订阅后，我们将通过电子邮件向您发送案例成果、法律观点和事务所动态。',
     name: '姓名', optional: '（选填）', email: '电子邮箱', go: '订阅',

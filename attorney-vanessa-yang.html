@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="lang-memory">
+(function(){
+  try{
+    var p=location.pathname, isZh=/^\/zh(\/|$)/.test(p), K='shanze-lang';
+    function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+    function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest&&e.target.closest('.lang-btn,.lang-link,.lang-nav');
+      if(a) set(isZh?'en':'zh');
+    },true);
+    if(location.protocol==='file:') return;
+    var pref=get();
+    if(isZh){
+      if(!pref) set('zh');
+      else if(pref==='en') return;
+      return;
+    }
+    if(pref==='zh'){
+      var q=p; if(/\/$/.test(q)) q+='index.html'; else if(!/\.[a-z0-9]+$/i.test(q)) q+='.html';
+      location.replace('/zh'+q+location.search+location.hash);
+    }
+  }catch(e){}
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vanessa Yang — Shanze Partners PLLC</title>
@@ -260,6 +285,12 @@
   .side-foot .lang-link{ font-weight:700; }
   .side-nav .lang-nav{ display:none; }
   @media (max-width:920px){ .side-nav .lang-nav{ display:inline-block; font-weight:700; border:1.5px solid currentColor; padding:4px 10px; } }
+
+  .side-foot{ flex-direction:column; align-items:flex-start; gap:12px; }
+  .side-foot .rule{ display:none; }
+  body{ position:relative; }
+  .lang-top{ position:absolute; top:22px; right:clamp(16px,3vw,40px); z-index:60; display:inline-flex; align-items:center; font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); text-decoration:none; background:rgba(255,255,255,.92); border:1.5px solid rgba(26,22,22,.55); padding:8px 15px; transition:background .2s ease, border-color .2s ease, color .2s ease; }
+  .lang-top:hover, .lang-top:focus-visible{ background:var(--seal-red); border-color:var(--seal-red); color:#fff; }
 </style>
 </head>
 <body>
@@ -276,7 +307,8 @@
       <a class="lang-nav" href="zh/attorney-vanessa-yang.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
     </nav>
     <div class="side-foot">
-      <a href="#">Seattle</a>
+      <a href="office-seattle.html">Seattle Office</a>
+      <a href="office-bellevue.html">Bellevue Office</a>
       <span class="rule"></span>
       <a class="lang-link" href="zh/attorney-vanessa-yang.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
     </div>
@@ -308,7 +340,7 @@
         <h1 class="prof-name">Vanessa Yang</h1>
         <p class="prof-role">Attorney at Law</p>
         <h2 class="prof-section-title" style="border-top:none;padding-top:0;margin-top:0;">Biography</h2>
-        <p>Attorney Vanessa Yang is an associate attorney at Shanze Partners PLLC. Since 2019, she has built her practice focused on immigration, business, and real estate law, helping individual and corporate clients navigate their legal needs.</p>
+        <p>Attorney Vanessa Yang practices at Shanze Partners PLLC. Since 2019, she has built her practice focused on immigration, business, and real estate law, helping individual and corporate clients navigate their legal needs.</p>
         <p>Vanessa&rsquo;s expertise includes advising on, preparing, and filing various immigration and non-immigration petitions, such as I-130, I-140 (EB-1/NIW), PERM, EB-4, I-485, L-1, H-1B, and O-1. She has a strong track record of helping clients successfully respond to requests and inquiries from immigration authorities, appeal undesirable immigration decisions, and resolve complex immigration issues.</p>
         <p>Vanessa also represents clients in complex business disputes, immigration-related investment disputes, and landlord-tenant disputes including unlawful detainer actions.</p>
         <p>Vanessa received her LL.B. and LL.M. degrees from East China University of Political Science and Law, and her second LL.M. degree from the University of Washington School of Law. She is admitted to practice law in New York and Washington, and was admitted as a licensed attorney in the People&rsquo;s Republic of China in 2014.</p>
